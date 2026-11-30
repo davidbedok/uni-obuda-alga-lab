@@ -12,6 +12,102 @@
       "console": "integratedTerminal",
       "stopAtEntry": false,
       "justMyCode": true
+    },
+    {
+      "name": "C#: Run Backtrack",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Backtrack",
+      "program": "${workspaceFolder}/backtrack/src/bin/Debug/net10.0/Backtrack.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/backtrack/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run DataStructures",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build DataStructures",
+      "program": "${workspaceFolder}/data-structures/src/bin/Debug/net10.0/DataStructures.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/data-structures/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run EvolutionaryAlgorithms",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build EvolutionaryAlgorithms",
+      "program": "${workspaceFolder}/evolutionary/src/bin/Debug/net10.0/EvolutionaryAlgorithms.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/evolutionary/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run Functional",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Functional",
+      "program": "${workspaceFolder}/functional/src/bin/Debug/net10.0/Functional.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/functional/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run Generic",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Generic",
+      "program": "${workspaceFolder}/generic/src/bin/Debug/net10.0/Generic.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/generic/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run Graphs",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Graphs",
+      "program": "${workspaceFolder}/graphs/src/bin/Debug/net10.0/Graphs.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/graphs/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run Pathfinding",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Pathfinding",
+      "program": "${workspaceFolder}/pathfinding/src/bin/Debug/net10.0/Pathfinding.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/pathfinding/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      "name": "C#: Run Recursion",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "C#: Build Recursion",
+      "program": "${workspaceFolder}/recursion/src/bin/Debug/net10.0/Recursion.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/recursion/src",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
     }
   ]
 }

@@ -32,6 +32,262 @@
         "${workspaceFolder}/hello-world/tests/HelloWorld.Tests.csproj"
       ],
       "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Backtrack",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/backtrack/src/Backtrack.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Backtrack",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/backtrack/src/Backtrack.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Backtrack",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/backtrack/tests/Backtrack.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build DataStructures",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/data-structures/src/DataStructures.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run DataStructures",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/data-structures/src/DataStructures.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test DataStructures",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/data-structures/tests/DataStructures.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build EvolutionaryAlgorithms",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/evolutionary/src/EvolutionaryAlgorithms.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run EvolutionaryAlgorithms",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/evolutionary/src/EvolutionaryAlgorithms.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test EvolutionaryAlgorithms",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/evolutionary/tests/EvolutionaryAlgorithms.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Functional",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/functional/src/Functional.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Functional",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/functional/src/Functional.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Functional",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/functional/tests/Functional.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Generic",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/generic/src/Generic.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Generic",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/generic/src/Generic.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Generic",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/generic/tests/Generic.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Graphs",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/graphs/src/Graphs.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Graphs",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/graphs/src/Graphs.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Graphs",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/graphs/tests/Graphs.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Pathfinding",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/pathfinding/src/Pathfinding.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Pathfinding",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/pathfinding/src/Pathfinding.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Pathfinding",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/pathfinding/tests/Pathfinding.Tests.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Build Recursion",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/recursion/src/Recursion.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "C#: Run Recursion",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/recursion/src/Recursion.csproj"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "C#: Test Recursion",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "${workspaceFolder}/recursion/tests/Recursion.Tests.csproj"
+      ],
+      "problemMatcher": []
     }
   ]
 }
