@@ -64,7 +64,7 @@ public class TaskDistributionProblem
         {
             result += solutions[i].Salary;
         }
-        return result;
+        return -result;
     }
 
     public TaskDistributionSolution Solve()

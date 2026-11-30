@@ -2,7 +2,6 @@ namespace Backtrack.UniObuda.Alga;
 
 using Common.UniObuda.Alga;
 using System;
-using System.Collections.Generic;
 
 public class Program
 {
@@ -20,18 +19,18 @@ public class Program
         Employee pal = new Employee("Pal", 1400);
         Employee geza = new Employee("Geza", 1500);
 
-        taskDistribution.AddTask("Planning", miklos, klaudia);
-        taskDistribution.AddTask("Direction", zsolt, miklos);
-        taskDistribution.AddTask("Procurement", andras);
-        taskDistribution.AddTask("Inspection", andras, pal, zsolt);
-        taskDistribution.AddTask("Approval", andras, geza);
-        taskDistribution.AddTask("Evaluation", geza, miklos);
+        // Geza, Pal, Andras, Zsolt -- 5300
+        // Klaudia, Miklos, Andras, Zsolt -- 4600
+        taskDistribution.AddTask("Planning", geza, klaudia, miklos);
+        taskDistribution.AddTask("Direction", pal, zsolt, miklos);
+        taskDistribution.AddTask("Procurement", andras, klaudia);
+        taskDistribution.AddTask("Inspection", geza, pal, zsolt);
 
         Console.WriteLine("Tasks and applicants:");
         Console.WriteLine(taskDistribution);
 
         TaskDistributionSolution solution = taskDistribution.Solve();
-        Console.WriteLine("Optimal solution:");
+        Console.WriteLine("Optimal solution (minimum total salary):");
         Console.WriteLine(solution);
     }
 

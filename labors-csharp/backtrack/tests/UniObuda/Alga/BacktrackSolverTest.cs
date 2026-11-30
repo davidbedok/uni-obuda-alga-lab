@@ -57,11 +57,16 @@ public class BacktrackSolverTest
         var distribution = new TaskDistributionProblem();
         for (int i = 0; i < candidates.Length; i++)
         {
-            distribution.AddTask($"Task {i}", candidates[i]);
+            distribution.AddTask($"Task {i}", candidates[i].Select(name => new Employee(name, 1000)).ToArray());
         }
-        string[] result = distribution.Solve().Select(assignment => assignment.Applicant).ToArray();
+        TaskDistributionSolution result = distribution.Solve();
 
-        Assert.That(result, Is.EqualTo(new[] { "Klaudia", "Zsolt", "Andras", "Pal", "Geza", "Miklos" }));
+        string[] expected = { "Klaudia", "Zsolt", "Andras", "Pal", "Geza", "Miklos" };
+        Assert.That(result.Cost, Is.EqualTo(6000));
+        for (int i = 0; i < expected.Length; i++)
+        {
+            Assert.That(result.ToString(), Does.Contain($"Task {i}: {expected[i]} (1000)"));
+        }
     }
 
     [Test]
@@ -106,8 +111,9 @@ public class BacktrackSolverTest
     public void ImpossibleDistributionThrows()
     {
         var distribution = new TaskDistributionProblem();
-        distribution.AddTask("First", "Andras");
-        distribution.AddTask("Second", "Andras");
+        var andras = new Employee("Andras", 1300);
+        distribution.AddTask("First", andras);
+        distribution.AddTask("Second", andras);
 
         Assert.Throws<InvalidOperationException>(() => distribution.Solve());
     }
@@ -137,6 +143,50 @@ public class BacktrackSolverTest
     {
         var distribution = new TaskDistributionProblem();
 
-        Assert.That(distribution.Solve(), Is.Empty);
+        Assert.That(distribution.Solve().Cost, Is.Zero);
+    }
+
+    [TestCase(2000, 1000)]
+    [TestCase(1000, 2000)]
+    [TestCase(1000, 0)]
+    public void TaskDistributionChoosesTheLowestSalary(int firstSalary, int secondSalary)
+    {
+        var distribution = new TaskDistributionProblem();
+        distribution.AddTask("Planning", new Employee("First", firstSalary), new Employee("Second", secondSalary));
+
+        Assert.That(distribution.Solve().Cost, Is.EqualTo(Math.Min(firstSalary, secondSalary)));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void TaskDistributionFindsTheMinimumTotalSalaryRegardlessOfApplicantOrder(bool reverseApplicants)
+    {
+        var miklos = new Employee("Miklos", 1000);
+        var klaudia = new Employee("Klaudia", 1200);
+        var zsolt = new Employee("Zsolt", 1100);
+        var andras = new Employee("Andras", 1300);
+        var pal = new Employee("Pal", 1400);
+        var geza = new Employee("Geza", 1500);
+        Employee[][] candidates =
+        {
+            new[] { geza, klaudia, miklos },
+            new[] { pal, zsolt, miklos },
+            new[] { andras, klaudia },
+            new[] { geza, pal, zsolt }
+        };
+        string[] tasks = { "Planning", "Direction", "Procurement", "Inspection" };
+        var distribution = new TaskDistributionProblem();
+        for (int i = 0; i < tasks.Length; i++)
+        {
+            distribution.AddTask(tasks[i], reverseApplicants ? candidates[i].Reverse().ToArray() : candidates[i]);
+        }
+
+        TaskDistributionSolution solution = distribution.Solve();
+
+        Assert.That(solution.Cost, Is.EqualTo(4600));
+        Assert.That(solution.ToString(), Does.Contain("Planning: Klaudia (1200)"));
+        Assert.That(solution.ToString(), Does.Contain("Direction: Miklos (1000)"));
+        Assert.That(solution.ToString(), Does.Contain("Procurement: Andras (1300)"));
+        Assert.That(solution.ToString(), Does.Contain("Inspection: Zsolt (1100)"));
     }
 }
