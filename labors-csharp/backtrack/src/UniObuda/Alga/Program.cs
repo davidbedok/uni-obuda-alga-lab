@@ -11,23 +11,28 @@ public class Program
     {
         AppDecorator.Header("Backtrack - Task Distribution");
 
-        TaskDistribution taskDistribution = new TaskDistribution();
-        taskDistribution.AddTask("Planning", "Miklos", "Klaudia");
-        taskDistribution.AddTask("Direction", "Zsolt", "Miklos");
-        taskDistribution.AddTask("Procurement", "Andras");
-        taskDistribution.AddTask("Inspection", "Andras", "Pal", "Zsolt");
-        taskDistribution.AddTask("Approval", "Andras", "Geza");
-        taskDistribution.AddTask("Evaluation", "Geza", "Miklos");
+        TaskDistributionProblem taskDistribution = new TaskDistributionProblem();
+
+        Employee miklos = new Employee("Miklos", 1000);
+        Employee klaudia = new Employee("Klaudia", 1200);
+        Employee zsolt = new Employee("Zsolt", 1100);
+        Employee andras = new Employee("Andras", 1300);
+        Employee pal = new Employee("Pal", 1400);
+        Employee geza = new Employee("Geza", 1500);
+
+        taskDistribution.AddTask("Planning", miklos, klaudia);
+        taskDistribution.AddTask("Direction", zsolt, miklos);
+        taskDistribution.AddTask("Procurement", andras);
+        taskDistribution.AddTask("Inspection", andras, pal, zsolt);
+        taskDistribution.AddTask("Approval", andras, geza);
+        taskDistribution.AddTask("Evaluation", geza, miklos);
 
         Console.WriteLine("Tasks and applicants:");
         Console.WriteLine(taskDistribution);
 
-        List<TaskAssignment> solution = taskDistribution.Solve();
+        TaskDistributionSolution solution = taskDistribution.Solve();
         Console.WriteLine("Optimal solution:");
-        foreach (var assignment in solution)
-        {
-            Console.WriteLine($"{assignment.Task}: {assignment.Applicant}");
-        }
+        Console.WriteLine(solution);
     }
 
 }

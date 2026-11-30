@@ -2,18 +2,18 @@ namespace Backtrack.UniObuda.Alga;
 
 using System.Collections.Generic;
 
-public class TaskDistribution
+public class TaskDistributionProblem
 {
 
     private List<TaskPlan> tasks;
 
     private uint Levels => (uint)this.tasks.Count;
 
-    private string[][] Possibilities
+    private Employee[][] Possibilities
     {
         get
         {
-            string[][] result = new string[this.Levels][];
+            Employee[][] result = new Employee[this.Levels][];
             for (int i = 0; i < this.Levels; i++)
             {
                 TaskPlan task = this.tasks[i];
@@ -23,27 +23,27 @@ public class TaskDistribution
         }
     }
 
-    public TaskDistribution()
+    public TaskDistributionProblem()
     {
         this.tasks = new List<TaskPlan>();
     }
 
-    public void AddTask(string task, params string[] applicants)
+    public void AddTask(string task, params Employee[] applicants)
     {
         TaskPlan plan = new TaskPlan(task);
-        foreach (string applicant in applicants)
+        foreach (Employee applicant in applicants)
         {
             plan.AddApplicant(applicant);
         }
         this.tasks.Add(plan);
     }
 
-    private bool IsValidSolution(uint level, string solution)
+    private bool IsValidSolution(uint level, Employee solution)
     {
         return true;
     }
 
-    private bool IsValidSolutionWithHistory(uint level, string solution, string[] partialSolutions)
+    private bool IsValidSolutionWithHistory(uint level, Employee solution, Employee[] partialSolutions)
     {
         bool result = true;
         for (int i = 0; i < level; i++)
@@ -57,23 +57,28 @@ public class TaskDistribution
         return result;
     }
 
-    private int Fitness(string[] solutions)
+    private int Fitness(Employee[] solutions)
     {
-        return 1;
+        int result = 0;
+        for (int i = 0; i < solutions.Length; i++)
+        {
+            result += solutions[i].Salary;
+        }
+        return result;
     }
 
-    public List<TaskAssignment> Solve()
+    public TaskDistributionSolution Solve()
     {
-        BacktrackSolver<string> solver = new BacktrackSolver<string>(this.Possibilities, this.IsValidSolution, this.IsValidSolutionWithHistory, this.Fitness);
+        BacktrackSolver<Employee> solver = new BacktrackSolver<Employee>(this.Possibilities, this.IsValidSolution, this.IsValidSolutionWithHistory, this.Fitness);
         return this.GetAssignmentsFromSolution(solver.Solve());
     }
 
-    private List<TaskAssignment> GetAssignmentsFromSolution(string[] solution)
+    private TaskDistributionSolution GetAssignmentsFromSolution(Employee[] solution)
     {
-        List<TaskAssignment> result = new List<TaskAssignment>();
+        TaskDistributionSolution result = new TaskDistributionSolution();
         for (int i = 0; i < solution.Length; i++)
         {
-            result.Add(new TaskAssignment(this.tasks[i].Task, solution[i]));
+            result.AddAssignment(this.tasks[i].Task, solution[i]);
         }
         return result;
     }

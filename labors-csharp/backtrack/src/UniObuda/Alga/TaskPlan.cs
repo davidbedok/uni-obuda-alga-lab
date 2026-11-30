@@ -7,19 +7,19 @@ public class TaskPlan
 
     private string task;
 
-    private List<string> applicants;
+    private List<Employee> applicants;
 
     public string Task => this.task;
 
-    public List<string> Applicants => this.applicants;
+    public List<Employee> Applicants => this.applicants;
 
     public TaskPlan(string task)
     {
         this.task = task;
-        this.applicants = new List<string>();
+        this.applicants = new List<Employee>();
     }
 
-    public void AddApplicant(string applicant)
+    public void AddApplicant(Employee applicant)
     {
         this.applicants.Add(applicant);
     }

@@ -54,7 +54,7 @@ public class BacktrackSolverTest
             new[] { "Miklos", "Geza" }
         };
 
-        var distribution = new TaskDistribution();
+        var distribution = new TaskDistributionProblem();
         for (int i = 0; i < candidates.Length; i++)
         {
             distribution.AddTask($"Task {i}", candidates[i]);
@@ -105,7 +105,7 @@ public class BacktrackSolverTest
     [Test]
     public void ImpossibleDistributionThrows()
     {
-        var distribution = new TaskDistribution();
+        var distribution = new TaskDistributionProblem();
         distribution.AddTask("First", "Andras");
         distribution.AddTask("Second", "Andras");
 
@@ -115,7 +115,7 @@ public class BacktrackSolverTest
     [Test]
     public void EmptyCandidateListThrows()
     {
-        var distribution = new TaskDistribution();
+        var distribution = new TaskDistributionProblem();
         distribution.AddTask("Empty");
 
         Assert.Throws<InvalidOperationException>(() => distribution.Solve());
@@ -135,7 +135,7 @@ public class BacktrackSolverTest
     [Test]
     public void ZeroLevelsReturnsAnEmptySolution()
     {
-        var distribution = new TaskDistribution();
+        var distribution = new TaskDistributionProblem();
 
         Assert.That(distribution.Solve(), Is.Empty);
     }

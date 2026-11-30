@@ -5,17 +5,17 @@ public class TaskAssignment
 
     private string task;
 
-    private string applicant;
+    private Employee applicant;
 
     public string Task { 
         get => this.task; 
     }
 
-    public string Applicant { 
+    public Employee Applicant { 
         get => this.applicant; 
     }
 
-    public TaskAssignment(string task, string applicant)
+    public TaskAssignment(string task, Employee applicant)
     {
         this.task = task;
         this.applicant = applicant;
