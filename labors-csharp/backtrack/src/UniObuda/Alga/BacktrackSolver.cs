@@ -23,13 +23,13 @@ public class BacktrackSolver<T>
         this.fitness = fitness;
     }
 
-    public T[] Solve()
+    public T[]? Solve(Action<T[]>? onSolution = null)
     {
         T[] partialSolution = new T[this.Levels];
-        return this.Solve(0, partialSolution, null) ?? throw new InvalidOperationException("No valid solution exists.");
+        return this.Solve(0, partialSolution, null, onSolution);
     }
 
-    private T[]? Solve(uint level, T[] partialSolution, T[]? optimalSolution)
+    private T[]? Solve(uint level, T[] partialSolution, T[]? optimalSolution, Action<T[]>? onSolution)
     {
         if (level == this.Levels)
         {
@@ -37,6 +37,7 @@ public class BacktrackSolver<T>
             {
                 optimalSolution = this.CreateSolution(partialSolution);
             }
+            onSolution?.Invoke(this.CreateSolution(partialSolution));
         }
         else
         {
@@ -48,7 +49,7 @@ public class BacktrackSolver<T>
                     if ( this.isValidSolutionWithHistory(level, candidate, partialSolution) )
                     {
                         partialSolution[level] = candidate;
-                        optimalSolution = this.Solve(level + 1, partialSolution, optimalSolution);
+                        optimalSolution = this.Solve(level + 1, partialSolution, optimalSolution, onSolution);
                     }
                 }
             }

@@ -1,6 +1,7 @@
 namespace Backtrack.Tests.UniObuda.Alga;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Backtrack.UniObuda.Alga;
 
@@ -139,6 +140,68 @@ public class BacktrackSolverTest
     }
 
     [Test]
+    public void CallbackReportsEveryValidSolutionWithItsFitnessAndIndependentSnapshot()
+    {
+        var solver = new BacktrackSolver<int>(new[] { new[] { 2, 1 }, new[] { 3, 2, 0 } },
+            (_, candidate) => candidate != 0,
+            (level, candidate, history) => level == 0 || candidate != history[0],
+            result => result.Sum());
+        var found = new List<(int[] Solution, int Fitness)>();
+
+        int[] best = solver.Solve((solution, fitness) => found.Add((solution, fitness)));
+
+        Assert.That(found.Select(item => item.Solution), Is.EqualTo(new[] { new[] { 2, 3 }, new[] { 1, 3 }, new[] { 1, 2 } }));
+        Assert.That(found.Select(item => item.Fitness), Is.EqualTo(new[] { 5, 4, 3 }));
+        Assert.That(best, Is.EqualTo(new[] { 2, 3 }));
+        Assert.That(found[0].Solution, Is.Not.SameAs(best));
+    }
+
+    [Test]
+    public void ChangingCallbackSnapshotDoesNotChangeTheSearchOrOptimum()
+    {
+        var solver = new BacktrackSolver<int>(new[] { new[] { 2, 1 }, new[] { 3, 2 } },
+            (_, _) => true,
+            (level, candidate, history) => level == 0 || candidate != history[0],
+            result => result.Sum());
+        var fitnesses = new List<int>();
+
+        int[] best = solver.Solve((solution, fitness) =>
+        {
+            fitnesses.Add(fitness);
+            solution[0] = 99;
+        });
+
+        Assert.That(fitnesses, Is.EqualTo(new[] { 5, 4, 3 }));
+        Assert.That(best, Is.EqualTo(new[] { 2, 3 }));
+    }
+
+    [Test]
+    public void EmptyProblemReportsOneEmptySolution()
+    {
+        var solver = new BacktrackSolver<int>(Array.Empty<int[]>(),
+            (_, _) => true, (_, _, _) => true, result => result.Sum());
+        var found = new List<(int[] Solution, int Fitness)>();
+
+        Assert.That(solver.Solve((solution, fitness) => found.Add((solution, fitness))), Is.Empty);
+        Assert.That(found, Has.Count.EqualTo(1));
+        Assert.That(found[0].Solution, Is.Empty);
+        Assert.That(found[0].Fitness, Is.Zero);
+    }
+
+    [Test]
+    public void ImpossibleProblemDoesNotInvokeCallback()
+    {
+        var solver = new BacktrackSolver<int>(new[] { new[] { 1 }, new[] { 1 } },
+            (_, _) => true,
+            (level, candidate, history) => level == 0 || candidate != history[0],
+            result => result.Sum());
+        int count = 0;
+
+        Assert.Throws<InvalidOperationException>(() => solver.Solve((_, _) => count++));
+        Assert.That(count, Is.Zero);
+    }
+
+    [Test]
     public void ZeroLevelsReturnsAnEmptySolution()
     {
         var distribution = new TaskDistributionProblem();
@@ -181,8 +244,14 @@ public class BacktrackSolverTest
             distribution.AddTask(tasks[i], reverseApplicants ? candidates[i].Reverse().ToArray() : candidates[i]);
         }
 
-        TaskDistributionSolution solution = distribution.Solve();
+        var found = new List<(TaskDistributionSolution Solution, int Fitness)>();
+        TaskDistributionSolution solution = distribution.Solve((assignment, fitness) => found.Add((assignment, fitness)));
 
+        Assert.That(found, Has.Count.EqualTo(23));
+        Assert.That(found.Select(item => item.Solution.ToString()).Distinct().Count(), Is.EqualTo(23));
+        Assert.That(found.All(item => item.Fitness == -item.Solution.Cost), Is.True);
+        Assert.That(found.Min(item => item.Solution.Cost), Is.EqualTo(4600));
+        Assert.That(found.Max(item => item.Fitness), Is.EqualTo(-4600));
         Assert.That(solution.Cost, Is.EqualTo(4600));
         Assert.That(solution.ToString(), Does.Contain("Planning: Klaudia (1200)"));
         Assert.That(solution.ToString(), Does.Contain("Direction: Miklos (1000)"));

@@ -29,8 +29,15 @@ public class Program
         Console.WriteLine("Tasks and applicants:");
         Console.WriteLine(taskDistribution);
 
-        TaskDistributionSolution solution = taskDistribution.Solve();
-        Console.WriteLine("Optimal solution (minimum total salary):");
+        TaskDistributionSolution solution = taskDistribution.Solve(Program.PrintSolution);
+
+        Console.WriteLine("# Optimal solution:");
+        Console.WriteLine(solution);
+    }
+
+    private static void PrintSolution(TaskDistributionSolution solution)
+    {
+        Console.WriteLine("# Possible solution:");
         Console.WriteLine(solution);
     }
 

@@ -1,5 +1,6 @@
 namespace Backtrack.UniObuda.Alga;
 
+using System;
 using System.Collections.Generic;
 
 public class TaskDistributionProblem
@@ -67,10 +68,19 @@ public class TaskDistributionProblem
         return -result;
     }
 
-    public TaskDistributionSolution Solve()
+    public TaskDistributionSolution Solve(Action<TaskDistributionSolution>? onSolution = null)
     {
         BacktrackSolver<Employee> solver = new BacktrackSolver<Employee>(this.Possibilities, this.IsValidSolution, this.IsValidSolutionWithHistory, this.Fitness);
-        return this.GetAssignmentsFromSolution(solver.Solve());
+        
+        Employee[] solution = solver.Solve(
+            ( Employee[] partialSolution) => 
+            {
+                onSolution?.Invoke(this.GetAssignmentsFromSolution(partialSolution));
+            }
+        )
+        ?? throw new InvalidOperationException("No valid solution exists.");
+
+        return this.GetAssignmentsFromSolution(solution);
     }
 
     private TaskDistributionSolution GetAssignmentsFromSolution(Employee[] solution)
