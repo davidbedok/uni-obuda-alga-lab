@@ -63,7 +63,7 @@ public class BacktrackSolver<T>
         T[] optimalSolution = new T[this.Levels];
         if (this.Levels > 0)
         {
-            this.SolveRef(0, ref partialSolution, ref foundSolution, ref optimalSolution);
+            this.SolveRef(0, partialSolution, ref foundSolution, ref optimalSolution);
         }
         if (!foundSolution)
         {
@@ -72,7 +72,7 @@ public class BacktrackSolver<T>
         return optimalSolution;
     }
 
-    private void SolveRef(uint level, ref T[] partialSolution, ref bool foundSolution, ref T[] optimalSolution)
+    private void SolveRef(uint level, T[] partialSolution, ref bool foundSolution, ref T[] optimalSolution)
     {
         for ( int i = 0; i < this.GetNumberOfPossibleSelections(level); i++ )
         {
@@ -92,7 +92,7 @@ public class BacktrackSolver<T>
                     }
                     else
                     {
-                        this.SolveRef(level + 1, ref partialSolution, ref foundSolution, ref optimalSolution);
+                        this.SolveRef(level + 1, partialSolution, ref foundSolution, ref optimalSolution);
                     }
                 }
             }

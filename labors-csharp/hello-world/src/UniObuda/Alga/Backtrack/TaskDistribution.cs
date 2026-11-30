@@ -1,6 +1,5 @@
 namespace HelloWorld.UniObuda.Alga.Backtrack;
 
-using System;
 using System.Collections.Generic;
 
 public class TaskDistribution
