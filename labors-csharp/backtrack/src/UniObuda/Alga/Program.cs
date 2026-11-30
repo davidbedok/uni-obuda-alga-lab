@@ -18,13 +18,14 @@ public class Program
         Employee andras = new Employee("Andras", 1300);
         Employee pal = new Employee("Pal", 1400);
         Employee geza = new Employee("Geza", 1500);
+        Employee eva = new Employee("Eva", 900);
 
-        // Geza, Pal, Andras, Zsolt -- 5300
-        // Klaudia, Miklos, Andras, Zsolt -- 4600
-        taskDistribution.AddTask("Planning", geza, klaudia, miklos);
-        taskDistribution.AddTask("Direction", pal, zsolt, miklos);
-        taskDistribution.AddTask("Procurement", andras, klaudia);
-        taskDistribution.AddTask("Inspection", geza, pal, zsolt);
+        taskDistribution.AddTask("Planning", miklos, klaudia, eva);
+        taskDistribution.AddTask("Direction", zsolt, miklos, eva);
+        taskDistribution.AddTask("Procurement", andras);
+        taskDistribution.AddTask("Inspection", andras, pal, zsolt);
+        taskDistribution.AddTask("Approval", andras, geza);
+        taskDistribution.AddTask("Evaluation", geza, miklos);
 
         Console.WriteLine("Tasks and applicants:");
         Console.WriteLine(taskDistribution);
