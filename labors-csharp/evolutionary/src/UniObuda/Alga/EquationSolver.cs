@@ -21,7 +21,8 @@ public class EquationSolver
         while (generationCounter < options.MaxGenerations && !current.Top(equation).IsWithinTolerance(equation, options.Tolerance))
         {
             current = populationGenerator(current);
-            onGeneration?.Invoke(++generationCounter, current);
+            generationCounter++;
+            onGeneration?.Invoke(generationCounter, current);
         }
         return current.Top(equation);
     }
