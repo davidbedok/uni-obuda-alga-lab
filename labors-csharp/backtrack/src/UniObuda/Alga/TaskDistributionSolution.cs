@@ -6,7 +6,7 @@ using System.Text;
 public class TaskDistributionSolution
 {
 
-    List<TaskAssignment> assignments;
+    private List<TaskAssignment> assignments;
 
     public int Cost
     {

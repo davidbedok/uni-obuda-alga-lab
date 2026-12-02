@@ -32,7 +32,7 @@ public class Employee
     {
         if (obj is Employee other)
         {
-            return this.name == other.name;
+            return this.name.Equals(other.name);
         }
         return false;
     }
